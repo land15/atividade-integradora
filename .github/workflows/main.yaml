@@ -1,0 +1,21 @@
+name: Integracao Continua - Atividade Integradora
+
+on: [push]
+
+jobs:
+  executar-testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar o ambiente Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar as dependencias
+        run: npm install
+
+      - name: Executar os testes unitarios
+        run: npm test
